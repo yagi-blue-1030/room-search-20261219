@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>2027年度 AC・MG 入試 第 1 回入試（推薦・国際生B）教室検索</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            overflow-x: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 24px 0;
+            box-sizing: border-box;
+            background-color: #f0f8ff;
+        }
+
+        /* --- 背景：高速・多色・くっきり設定 --- */
+        .bg-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            filter: blur(20px); 
+            mix-blend-mode: multiply;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.7; 
+            /* アニメーションを linear（等速）に近い加速設定に */
+            animation: move infinite ease-in-out alternate;
+        }
+
+        .circle { border-radius: 50%; }
+        .square { border-radius: 30%; }
+
+        /* --- アニメーションの秒数を大幅に短縮（8s〜12s） --- */
+        .s1 { width: 85vw; height: 85vw; background: #bbdefb; top: -20%; left: -15%; animation-duration: 8s; }
+        .s2 { width: 95vw; height: 95vw; background: #e1bee7; bottom: -30%; right: -25%; animation-duration: 12s; animation-delay: -2s; }
+        .s3 { width: 75vw; height: 75vw; background: #fff59d; top: 20%; right: -15%; animation-duration: 10s; animation-delay: -4s; }
+        .s4 { width: 65vw; height: 65vw; background: #c8e6c9; bottom: -15%; left: -10%; animation-duration: 9s; animation-delay: -1s; }
+        .s5 { width: 55vw; height: 55vw; background: #ffccbc; top: 15%; left: 25%; animation-duration: 7s; animation-delay: -3s; z-index: -1; }
+        .s6 { width: 80vw; height: 80vw; background: #b2ebf2; bottom: 15%; right: 15%; animation-duration: 11s; animation-delay: -5s; z-index: -2; }
+
+        @keyframes move {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            100% { transform: translate(20vw, 15vh) rotate(90deg) scale(1.15); } /* 動きの幅も拡大 */
+        }
+
+        /* --- 検索ボックスのデザイン --- */
+        .container { 
+            position: relative;
+            z-index: 1;
+            max-width: 400px; 
+            width: 85%;
+            background: rgba(255, 255, 255, 0.88); 
+            backdrop-filter: blur(10px);
+            padding: 40px; 
+            border-radius: 28px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            border: 2px solid rgba(255,255,255,0.8);
+        }
+
+        h1 { font-size: 20px; color: #222; margin: 0 0 25px; font-weight: 800; line-height: 1.5; }
+        h1 .nw { white-space: nowrap; }
+        @media (max-width: 360px) { .container { padding: 28px 20px; } h1 { font-size: 18px; } }
+        h1 .sub { display: inline-block; margin-top: 10px; font-size: 16px; color: #555; font-weight: 700; }
+        
+        input { 
+            width: 100%; 
+            padding: 16px; 
+            font-size: 16px; 
+            border: 2px solid rgba(0,0,0,0.1); 
+            border-radius: 14px; 
+            margin-bottom: 15px; 
+            box-sizing: border-box; 
+            outline: none;
+            background: #fff;
+        }
+        
+        button { 
+            width: 100%; 
+            padding: 16px; 
+            font-size: 18px; 
+            background-color: #333; /* 締めるために黒に近い色に */
+            color: white; 
+            border: none; 
+            border-radius: 14px; 
+            cursor: pointer; 
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        button:hover { background-color: #000; transform: scale(1.02); }
+        
+        #result { margin-top: 25px; font-size: 20px; font-weight: bold; min-height: 1.5em; color: #333; }
+        .success strong { color: #007bff; font-size: 32px; display: block; margin-top: 8px; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-wrapper">
+        <div class="shape circle s1"></div>
+        <div class="shape square s2"></div>
+        <div class="shape circle s3"></div>
+        <div class="shape square s4"></div>
+        <div class="shape circle s5"></div>
+        <div class="shape square s6"></div>
+    </div>
+
+    <div class="container">
+        <h1>2027年度 AC・MG 入試<br>第 1 回入試<br><span class="nw">（推薦・国際生B）</span><br><span class="sub">受験番号検索</span></h1>
+        <input type="text" id="inputNumber" placeholder="例：A1101B">
+        <button onclick="searchRoom()">検索する</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        // データ（受験番号: 教室）
+        const data = {
+            // 403教室（22名）
+            "A1101B": "403", "A1102B": "403", "A1103B": "403", "A1104B": "403", "A1105B": "403", "A1106B": "403", "A1107B": "403", "A1108B": "403", "A1109B": "403", "A1110B": "403", "A1111B": "403", "UA101A": "403", "UA103A": "403", "UA108A": "403", "UA110B": "403", "UA111A": "403", "UA111B": "403", "UA113A": "403", "UA114A": "403", "UA115A": "403", "UA115B": "403", "UA119B": "403",
+            // 405教室（22名）
+            "UA120B": "405", "UA124A": "405", "UA124B": "405", "UA125A": "405", "UA125B": "405", "UA126A": "405", "UA134A": "405", "UA135A": "405", "UI101S": "405", "UI102S": "405", "UI113S": "405", "UI114H": "405", "UI116H": "405", "UI120H": "405", "UI121H": "405", "UI125H": "405", "A3001": "405", "A3002": "405", "A3003": "405", "A3004": "405", "A3005": "405", "A3006": "405",
+            // 406教室（22名）
+            "A3007": "406", "A3008": "406", "A3009": "406", "A3010": "406", "A3011": "406", "A3012": "406", "A3013": "406", "A3014": "406", "A3015": "406", "A3016": "406", "A3017": "406", "A3018": "406", "A3019": "406", "A3020": "406", "A3021": "406", "A3022": "406", "A3023": "406", "A3024": "406", "A3025": "406", "A3026": "406", "A3027": "406", "A3028": "406",
+            // 303教室（21名）
+            "A3029": "303", "A3030": "303", "A3031": "303", "A3032": "303", "A3033": "303", "A3034": "303", "A3035": "303", "A3036": "303", "A3037": "303", "A3038": "303", "A3039": "303", "A3040": "303", "A3041": "303", "A3042": "303", "A3043": "303", "A3044": "303", "A3045": "303", "A3046": "303", "A3047": "303", "A3048": "303", "A3049": "303",
+            // 305教室（21名）
+            "A3050": "305", "A3051": "305", "A3052": "305", "A3053": "305", "A3054": "305", "A3055": "305", "A3056": "305", "A3057": "305", "A3058": "305", "A3059": "305", "A3060": "305", "A3061": "305", "A3062": "305", "A3063": "305", "A3064": "305", "A3065": "305", "A3066": "305", "A3067": "305", "A3068": "305", "A3069": "305", "A3070": "305",
+            // 306教室（21名）
+            "A3071": "306", "A3072": "306", "A3073": "306", "A3074": "306", "A3075": "306", "A3076": "306", "A3077": "306", "A3078": "306", "A3079": "306", "A3080": "306", "A3081": "306", "A3082": "306", "A3083": "306", "A3084": "306", "A3085": "306", "A3086": "306", "A3087": "306", "A3088": "306", "A3089": "306", "A3090": "306", "A3091": "306",
+            // 203教室（21名）
+            "A3092": "203", "A3093": "203", "A3094": "203", "A3095": "203", "A3096": "203", "A3097": "203", "A3098": "203", "A3099": "203", "A3100": "203", "A3101": "203", "A3102": "203", "A3103": "203", "A3104": "203", "A3105": "203", "A3106": "203", "A3107": "203", "A3108": "203", "A3109": "203", "A3110": "203", "A3111": "203", "A3112": "203",
+            // 205教室（21名）
+            "A3113": "205", "A3114": "205", "A3115": "205", "A3116": "205", "A3117": "205", "A3118": "205", "A3119": "205", "A3120": "205", "A3121": "205", "A3122": "205", "UA101B": "205", "UA103B": "205", "UA106B": "205", "UA107B": "205", "UA108B": "205", "UA110A": "205", "UA121A": "205", "UA122A": "205", "UA123B": "205", "UI107S": "205", "UI120S": "205",
+            // 312教室（20名）
+            "M1101B": "312", "M1102B": "312", "UI102H": "312", "UI119S": "312", "EM101B": "312", "M3001": "312", "M3002": "312", "M3003": "312", "M3004": "312", "M3005": "312", "M3006": "312", "M3007": "312", "M3008": "312", "M3009": "312", "M3010": "312", "M3011": "312", "M3012": "312", "M3013": "312", "M3014": "312", "M3015": "312",
+            // 313教室（20名）
+            "M3016": "313", "M3017": "313", "M3018": "313", "M3019": "313", "M3020": "313", "M3021": "313", "M3022": "313", "M3023": "313", "M3024": "313", "M3025": "313", "M3026": "313", "M3027": "313", "M3028": "313", "M3029": "313", "M3030": "313", "M3031": "313", "M3032": "313", "M3033": "313", "M3034": "313", "M3035": "313",
+            // 315教室（20名）
+            "M3036": "315", "M3037": "315", "M3038": "315", "M3039": "315", "M3040": "315", "M3041": "315", "M3042": "315", "M3043": "315", "M3044": "315", "M3045": "315", "M3046": "315", "M3047": "315", "M3048": "315", "M3049": "315", "M3050": "315", "M3051": "315", "M3052": "315", "M3053": "315", "M3054": "315", "M3055": "315",
+            // 212教室（20名）
+            "M3056": "212", "M3057": "212", "M3058": "212", "M3059": "212", "M3060": "212", "M3061": "212", "M3062": "212", "M3063": "212", "M3064": "212", "M3065": "212", "M3066": "212", "M3067": "212", "M3068": "212", "M3069": "212", "M3070": "212", "M3071": "212", "M3072": "212", "M3073": "212", "M3074": "212", "M3075": "212",
+            // 213教室（19名）
+            "M3076": "213", "M3077": "213", "M3078": "213", "M3079": "213", "M3080": "213", "M3081": "213", "M3082": "213", "M3083": "213", "M3084": "213", "M3085": "213", "M3086": "213", "M3087": "213", "M3088": "213", "M3089": "213", "M3090": "213", "M3091": "213", "M3092": "213", "M3093": "213", "UM102B": "213"
+        };
+
+        function searchRoom() {
+            const number = document.getElementById("inputNumber").value.normalize("NFKC").trim().toUpperCase();
+            const resultDiv = document.getElementById("result");
+            if (!number) {
+                resultDiv.innerText = "番号を入力してください";
+                return;
+            }
+            if (data[number]) {
+                resultDiv.innerHTML = "<span style='font-size:14px;'>あなたの教室は</span><strong>" + data[number] + "</strong>";
+            } else {
+                resultDiv.innerText = "該当する番号が見つかりません";
+            }
+        }
+        document.getElementById("inputNumber").addEventListener("keydown", function(event) {
+            if (event.key === "Enter") { searchRoom(); }
+        });
+    </script>
+</body>
+</html>
